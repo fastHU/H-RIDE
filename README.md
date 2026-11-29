@@ -5,8 +5,8 @@
 <h1 align="center">H RIDE</h1>
 
 <p align="center">
-  <b>Next-Generation Aero Cycling Computer &amp; Tracking Companion for Android.</b><br>
-  Apple-grade fluid Dock · real-time speed &amp; G-force · dual satellite mapping · elevation profile · tire pressure calculator
+  <b>A privacy-first Android cycling computer and ride-tracking companion, built for the handlebar.</b><br>
+  Real-time speed and G-force · live elevation profile · dual satellite/topographic maps · local-first ride history · fluid glass-inspired UI
 </p>
 
 <p align="center">
@@ -33,19 +33,32 @@
 
 ## 👋 What is H RIDE?
 
-**H RIDE** turns your Android phone into an aero cycling computer and ride tracking powerhouse. Mount it on your handlebar or stem, tap start, and get instant, glanceable telemetry on everything that counts — speed, acceleration G-force, real-time elevation profile, and dual-layer satellite mapping.
+**H RIDE** turns an Android phone into a compact cycling cockpit: mount it on the handlebar or stem, start the ride, and glance at the telemetry that matters — speed, acceleration load, distance, altitude, climb, and track position on dual-engine maps.
 
-Engineered with a **restrained, anti-glare aesthetic** that avoids garish fluorescent "AI" palettes, H RIDE ensures crystal-clear outdoor legibility under scorching direct sunlight or pitch-black night rides.
-
-No mandatory cloud accounts. No subscriptions. No privacy tracking. Just install the APK and hit the road.
+The interface uses a restrained outdoor-friendly palette and clean Compose surfaces rather than flashy neon styling. Readability stays the priority in direct sunlight and on night rides.
 
 <div align="center">
-  <img src="assets/app-preview.png" alt="H RIDE Preview" width="100%" style="border-radius: 12px; margin: 16px 0;">
+  <img src="assets/app-preview.png" alt="H RIDE interface preview" width="100%" style="border-radius: 12px; margin: 16px 0;">
 </div>
 
-> **Notice for v7.7.0+** — Starting with version **v7.7.0**, H RIDE is a **100% open-source, compilable Android Studio project** written natively in pure Kotlin and Jetpack Compose (`app/`). The legacy decompiled bytecode from v1.0.0 is preserved in [`decompiled/`](decompiled/) for historical reference.
+<div align="center">
+  <img src="assets/social-preview.png" alt="H RIDE social preview" width="70%" style="border-radius: 12px; margin: 0 0 16px 0;">
+</div>
 
-> **UI language:** the current build ships with a Simplified Chinese interface. English localization is on the roadmap.
+### Privacy by design
+
+H RIDE keeps ride history on the device. Records are stored through the local app repository as a JSON file in app-private storage; the repository source shows no built-in cloud account, remote sync, telemetry upload, or ride-data analytics service.
+
+| Privacy point | What H RIDE does |
+|---|---|
+| Ride records | Saved locally in app-private files; no account or login required. |
+| Map tiles | Map imagery is fetched for display; offline disk caching is used by the map implementation. |
+| Sensors | Motion and location data are used on-device for ride speed, G-force, altitude, and heading. |
+| No subscription | The open-source project does not add a paid account or locked-data layer. |
+
+> **v7.7.0+ note:** Since v7.7.0, H RIDE ships as a compilable pure Kotlin + Jetpack Compose project under `app/`. The legacy v1.0.0 decompiled archive remains in [`decompiled/`](decompiled/) for reference.
+
+> **UI language:** Current builds use a Simplified Chinese interface; English UI localization remains on the roadmap.
 
 ---
 
@@ -53,70 +66,67 @@ No mandatory cloud accounts. No subscriptions. No privacy tracking. Just install
 
 | | Feature | Description |
 |:--:|---|---|
-| 🍏 | **Apple-Grade Fluid Dock** | Dynamic morphological bottom navigation dock with spring physics, full touch-and-drag gesture tracking, and balanced equalized margins in map mode. |
-| ⚡ | **Real-Time Speedometer** | Responsive speed readout with dynamic gradient arc, max speed, and moving average in km/h. |
-| 🌀 | **G-Force Radar** | Multi-axis acceleration &amp; cornering load from device motion sensors for braking, sprinting, and descending telemetry. |
-| 🛰️ | **Dual-Engine Mapping** | Seamless toggle between OpenStreetMap vector terrain and high-definition ArcGIS World Imagery satellite photography with offline disk caching. |
-| 🧭 | **Smart Directional Puck** | Orientation heading arrow, speed-reactive pulse wave, and GPS accuracy halo indicator. |
-| ⛰️ | **Live Elevation Profile** | Dynamic altitude graph displaying ascent/descent curves, gradient slope percentage, and cumulative climbing. |
-| 🔧 | **Tire Pressure Calculator** | Scientific front and rear tire pressure calculation (PSI &amp; Bar) based on rider weight, bike weight, tire width, casing type, and terrain/road conditions. |
-| 🎨 | **Anti-Glare Palette &amp; HEX Picker** | Curated outdoor palettes (Deep Space Dark, Obsidian Carbon, Racing Green, etc.) plus exact 6-character HEX code input and RGB sliders. |
-| 🖼️ | **Custom Cover Cropper** | Full 2D gesture photo cropper (pinch zoom, drag pan) for personalized profile backgrounds with a 3-second long-press reset guard. |
-| 📊 | **Ride History &amp; Stats** | Comprehensive activity tracking, total elevation gain, average/max speeds, and session logs. |
-| 🌙 | **Foreground Battery Shield** | Background recording powered by an efficient Android Foreground Service (`CyclingTrackingService`) that resists aggressive OS kills. |
+| ⚡ | **Real-time speedometer** | Responsive GPS speed readout with gradient arc, moving average, and maximum speed in km/h. |
+| 🌀 | **G-force radar** | Multi-axis acceleration and cornering load from device motion sensors for braking, sprinting, and descent feedback. |
+| 🛰️ | **Dual-engine mapping** | Toggle between OpenStreetMap vector terrain and ArcGIS World Imagery satellite imagery, with offline caching. |
+| 🧭 | **Directional heading puck** | Heading arrow, speed-reactive pulse wave, and GPS accuracy halo. |
+| ⛰️ | **Live elevation profile** | Ride altitude curve with slope percentage and cumulative climb/descent. |
+| 🔧 | **Tire-pressure calculator** | Front/rear PSI and Bar based on rider weight, bike weight, tire width, casing, and terrain/road condition, with separate MTB and road models. |
+| 🎨 | **Theme and HEX/RGB color controls** | Outdoor palettes plus direct HEX entry and RGB slider adjustments. |
+| 🖼️ | **Cover photo cropper** | 2D gesture pinch-zoom and pan cropper for profile backgrounds, with long-press reset protection. |
+| 📊 | **Ride history and statistics** | Session logs, total elevation gain, average speed, maximum speed, altitude range, and track points. |
+| 🌙 | **Foreground recording service** | An Android foreground service keeps tracking active with the screen off or the app in the background. |
+| 🍏 | **Fluid Compose surfaces** | Spring-physics navigation dock, drag gesture tracking, and interactive touch feedback implemented with Jetpack Compose. |
 
 ---
 
-## 📂 Source Code &amp; Project Structure
+## 📂 Source code and project structure
 
-The full, compilable, idiomatic **Kotlin + Jetpack Compose** source code is included directly in this repository:
+The full compilable Kotlin + Jetpack Compose source tree is included:
 
-```
+```text
 H-RIDE/
 ├── app/
-│   ├── build.gradle.kts                   # Dependencies & compile SDK 34 config
-│   ├── proguard-rules.pro                 # Release code optimization rules
+│   ├── build.gradle.kts                 # Dependencies and compile SDK configuration
+│   ├── proguard-rules.pro               # Release optimization rules
 │   └── src/main/
-│       ├── AndroidManifest.xml            # Service & location permission declarations
+│       ├── AndroidManifest.xml           # Permissions and foreground service declaration
 │       ├── java/com/liquidvelo/app/
-│       │   ├── MainActivity.kt            # App container & bottom sheet coordinator
-│       │   ├── data/                      # GPS Location & Sensor helpers
-│       │   │   ├── LocationTrackingHelper.kt
-│       │   │   ├── RideRepository.kt
-│       │   │   └── SensorManagerHelper.kt
-│       │   ├── model/                     # Data models (Ride, Tire Pressure, User)
-│       │   ├── service/                   # Foreground tracking service
-│       │   │   └── CyclingTrackingService.kt
-│       │   ├── theme/                     # Color palette engine & typography
+│       │   ├── MainActivity.kt         # App container and Compose navigation coordinator
+│       │   ├── data/                    # Location, sensor, and local ride repository
+│       │   ├── model/                    # Ride record, track point, profile, tire-pressure models
+│       │   ├── service/                 # Foreground ride-tracking service
+│       │   ├── theme/                    # Color, glass surface, typography, and theme
 │       │   └── ui/
-│       │       ├── components/            # Reusable widgets (AppleDockBar, SpeedometerDial, ElevationChart, etc.)
-│       │       └── screens/               # MapScreen, RideActiveScreen, HistoryScreen, ToolsScreen, ProfileScreen
-│       └── res/                           # Vector icons, themes, and strings
-├── assets/                                # Banners, icons, and preview media
-├── decompiled/                            # Historical legacy v1.0.0 reference archive
-├── build.gradle.kts                       # Root build configuration
-├── settings.gradle.kts                    # Gradle project settings
-├── gradlew / gradlew.bat                  # Gradle wrapper scripts
-├── gradle/wrapper/                        # Wrapper JAR & distribution config
+│       │       ├── components/           # Dock, speed dial, elevation chart, G-force radar, cropper, buttons
+│       │       └── screens/             # Map, active ride, history, tools, profile screens
+│       └── res/                         # Vector icons, themes, and string resources
+├── assets/                              # Banner, app icon, preview, and social preview images
+├── decompiled/                          # Historical legacy v1.0.0 reference archive
+├── build.gradle.kts
+├── settings.gradle.kts
+├── gradlew / gradlew.bat
+├── gradle/wrapper/
 └── README.md
 ```
 
 ---
 
-## 📥 Download &amp; Verification
+## 📥 Download and verification
 
-Release builds are available on the [Releases page](https://github.com/fastHU/H-RIDE/releases).
+Release APKs are available on the [Releases page](https://github.com/fastHU/H-RIDE/releases).
 
 | Version | File | Size | SHA-256 |
 |---|---|---|---|
-| **v7.7.0** (Latest) | `H_RIDE.apk` | ~15.3 MiB | `824e2d64cc9b6083339b50d4da7b61443015ba0086a329eacee288c8c9bc70c2` |
-| **v1.0.0** (Legacy) | `H-RIDE-v1.0.0.apk` | ~17.1 MiB | `e8a5df497ba00f605bc6b3943e68b8ad10011dbb20457455a68214ec9bb34b76` |
+| **v7.7.0** (latest) | `H_RIDE.apk` | ~15.3 MiB | `824e2d64cc9b6083339b50d4da7b61443015ba0086a329eacee288c8c9bc70c2` |
+| **v1.0.0** (legacy) | `H-RIDE-v1.0.0.apk` | ~17.1 MiB | `e8a5df497ba00f605bc6b3943e68b8ad10011dbb20457455a68214ec9bb34b76` |
 
-> **Signing note:** the v7.7.0 APK is signed with the standard Android debug key (`CN=Android Debug`) and is marked `debuggable`. It is intended for sideloading and testing, not as a Play Store production build. The v1.0.0 APK was signed with the original H RIDE release key (certificate SHA-256 `d3257079398d904ef92b6508e33b0b46b022f43f74237a4e3d4596ce65d681d5`).
+> **Signing note:** The v7.7.0 APK is signed with the standard Android debug key (`CN=Android Debug`) and marked `debuggable`. It is intended for sideloading and testing, not a Play Store production build. v1.0.0 was signed with the original H RIDE release key.
 
-> **Upgrading from v1.0.0:** v7.7.0 uses the application ID `com.liquidvelo.app`; v1.0.0 used `com.aistudio.summitpath.mtb`. Both versions can be installed side by side, but ride data is not migrated automatically.
+> **Upgrading from v1.0.0:** v7.7.0 uses application ID `com.liquidvelo.app`; v1.0.0 used `com.aistudio.summitpath.mtb`. The two can be installed side by side, but ride data is not migrated automatically.
 
-### Verify Checksum
+### Verify checksum
+
 ```bash
 # macOS / Linux
 shasum -a 256 H_RIDE.apk
@@ -127,63 +137,65 @@ Get-FileHash H_RIDE.apk -Algorithm SHA256
 
 ---
 
-## 🚀 Building &amp; Installation
+## 🚀 Build and installation
 
 ### Requirements
-- **Android Studio**: Hedgehog (2023.1.1) or newer
-- **JDK**: Java 17
-- **Target SDK**: Android 14 (API 34) · **Min SDK**: Android 8.0 (API 26)
 
-### Build From Source
+- Android Studio Hedgehog (2023.1.1) or newer
+- JDK 17
+- Target SDK: Android 14 (API 34) · Min SDK: Android 8.0 (API 26)
+
+### Build from source
 
 The repository includes the Gradle wrapper (Gradle 8.2); the first run downloads the distribution automatically.
 
 ```bash
 git clone https://github.com/fastHU/H-RIDE.git
 cd H-RIDE
-
-# Build Release APK
 ./gradlew assembleRelease
 ```
 
-### Install APK via ADB
+### Install via ADB
+
 ```bash
 adb install -r H_RIDE.apk
 ```
 
 ---
 
-## 🔐 Permissions &amp; Privacy
+## 🔐 Permissions and data handling
 
-| Permission | Why it is needed |
+| Permission | Purpose |
 |---|---|
-| `ACCESS_FINE_LOCATION` / `ACCESS_COARSE_LOCATION` | Real-time GPS speed, odometer distance, elevation, and heading puck. |
-| `FOREGROUND_SERVICE` / `FOREGROUND_SERVICE_LOCATION` | Uninterrupted ride recording with screen turned off or in the background. |
-| `POST_NOTIFICATIONS` | Displays the persistent system tracking notification required by Android. |
-| `INTERNET` / `ACCESS_NETWORK_STATE` | Fetches OpenStreetMap and ArcGIS satellite map tiles. |
-| Motion Sensors | Live G-force and cornering acceleration from the hardware accelerometer. |
-| `HIGH_SAMPLING_RATE_SENSORS` | High-rate motion sampling for the live G-force radar. |
-| `WAKE_LOCK` | Keeps the CPU awake during long ride recordings. |
+| `ACCESS_FINE_LOCATION` / `ACCESS_COARSE_LOCATION` | Real-time GPS speed, distance, altitude, and heading. |
+| `FOREGROUND_SERVICE` / `FOREGROUND_SERVICE_LOCATION` | Continued ride recording when the screen is off or the app is backgrounded. |
+| `POST_NOTIFICATIONS` | Persistent tracking notification required by Android. |
+| `INTERNET` / `ACCESS_NETWORK_STATE` | Fetch OpenStreetMap and ArcGIS map tiles for display. |
+| Motion sensors | Live G-force and acceleration from the device accelerometer. |
+| `HIGH_SAMPLING_RATE_SENSORS` | High-rate sensor sampling for the live G-force radar. |
+| `WAKE_LOCK` | Keep the CPU awake during long recordings. |
 | `VIBRATE` | Haptic feedback for controls and alerts. |
-| `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` | Lets the app ask to be exempted from aggressive battery savers during long rides. |
-| `READ_MEDIA_IMAGES` / `READ_MEDIA_VIDEO` | Lets you pick and crop a profile cover photo (Android 13+). |
+| `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` | Ask to bypass aggressive battery savers during long rides. |
+| `READ_MEDIA_IMAGES` / `READ_MEDIA_VIDEO` | Select and crop a profile cover photo on Android 13+. |
+
+Ride fields stored locally include session ID, title, start/end time, duration, distance, average and maximum speed, elevation gain, altitude range, maximum/average G-force, and track points with latitude, longitude, altitude, speed, timestamp, and motion components.
 
 ---
 
 ## 🗺️ Roadmap
 
 - [x] First public release (`v1.0.0`)
-- [x] Full Kotlin &amp; Jetpack Compose rewrite with compilable source (`v7.7.0`)
-- [x] Apple-grade fluid Dock bar with gesture dragging &amp; spring physics
-- [x] ArcGIS satellite imagery &amp; OSM vector dual mapping
-- [x] Live elevation chart &amp; slope percentage display
-- [x] Ride history logs &amp; activity metrics
-- [x] Professional tire pressure calculator
-- [x] Curated anti-glare color palettes &amp; custom HEX picker
+- [x] Full Kotlin + Jetpack Compose rewrite with compilable source (`v7.7.0`)
+- [x] Fluid navigation dock with gesture dragging and spring physics
+- [x] ArcGIS satellite imagery and OSM vector dual mapping
+- [x] Live elevation chart and slope percentage display
+- [x] Ride history logs and activity metrics
+- [x] Professional tire-pressure calculator
+- [x] Outdoor anti-glare palettes and custom HEX/RGB color controls
 - [ ] English UI localization
 - [ ] Reproducible release-signed builds / CI
-- [ ] GPX track export &amp; import
-- [ ] Bluetooth LE cadence &amp; heart rate sensor pairing
+- [ ] GPX track export and import
+- [ ] Bluetooth LE cadence and heart-rate sensor pairing
 
 ---
 
